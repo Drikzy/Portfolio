@@ -1,0 +1,243 @@
+/* ===== COULEURS ET POLICES : modifie ici pour changer tout le site ===== */
+:root {
+  --fond: #16181d;
+  --surface: #1e2128;
+  --bordure: #2c3038;
+  --texte: #e8e6e1;
+  --texte-doux: #9a9ea8;
+  --accent: #7aa7c7;
+
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* évite que le menu cache le titre quand on clique sur un lien */
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 25% 40% at 80% 25%, rgba(122, 167, 199, 0.12), transparent);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+ul { list-style: none; }
+h1, h2, h3 { line-height: 1.15; }
+
+/* ===== MENU ===== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2rem;
+  background: rgba(22, 24, 29, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+  font-family: var(--police-mono);
+  font-size: 1.05rem;
+  color: var(--texte);
+}
+.logo:hover { text-decoration: none; }
+.cursor { color: var(--accent); animation: clignote 1.2s steps(1) infinite; }
+@keyframes clignote { 50% { opacity: 0; } }
+
+.nav nav { display: flex; gap: 1.8rem; }
+.nav nav a {
+  font-family: var(--police-mono);
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+.nav nav a:hover { color: var(--texte); text-decoration: none; }
+
+/* ===== ACCUEIL ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: 1.25rem;
+  color: var(--texte-doux);
+}
+
+.hero-links { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.button {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--fond);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.button:hover { text-decoration: none; opacity: 0.9; }
+.button-ghost { background: transparent; color: var(--accent); }
+
+/* ===== SECTIONS (titre à gauche, contenu à droite) ===== */
+.section {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  border-top: 1px solid var(--bordure);
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+.content { max-width: 40rem; }
+.content p + p { margin-top: 1rem; color: var(--texte-doux); }
+
+.lead {
+  font-size: 1.6rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3 { font-size: 1.1rem; font-weight: 600; }
+
+/* ===== ÉTIQUETTES (compétences et technologies) ===== */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.tags li {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  font-family: var(--police-mono);
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+}
+
+.skills > div + div { margin-top: 2rem; }
+
+/* ===== PROJETS ===== */
+.project { padding: 1.8rem 0; border-bottom: 1px solid var(--bordure); }
+.project:first-child { padding-top: 0; }
+.project:last-child { border-bottom: none; }
+.project p { margin-top: 0.5rem; color: var(--texte-doux); }
+.project ul:not(.tags) {
+  margin-top: 0.8rem;
+  padding-left: 1.2rem;
+}
+.project ul:not(.tags) li {
+  position: relative;
+  color: var(--texte-doux);
+}
+.project ul:not(.tags) li + li { margin-top: 0.4rem; }
+.project ul:not(.tags) li::before {
+  content: "–";
+  position: absolute;
+  left: -1.2rem;
+  color: var(--accent);
+}
+.project code {
+  font-family: var(--police-mono);
+  font-size: 0.85em;
+  color: var(--texte);
+}
+.project a { display: inline-block; margin-top: 1rem; font-size: 0.95rem; }
+
+.project iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+}
+.project .note { font-size: 0.85rem; }
+.project a + a { margin-left: 1.2rem; }
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+}
+
+/* ===== PARCOURS ===== */
+.step { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1rem 0; }
+.date { font-family: var(--police-mono); font-size: 0.85rem; color: var(--texte-doux); padding-top: 0.2rem; }
+.step p { color: var(--texte-doux); }
+
+/* ===== PASSIONS ===== */
+.passions > div + div { margin-top: 2rem; }
+.passions p { margin-top: 0.4rem; color: var(--texte-doux); }
+
+/* ===== CONTACT ===== */
+.contact-list { margin-top: 1.5rem; }
+.contact-list li + li { margin-top: 0.4rem; }
+
+/* ===== PIED DE PAGE ===== */
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-top: 1px solid var(--bordure);
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 720px) {
+  .nav { padding: 0.9rem 1.2rem; }
+  .nav nav { gap: 1rem; }
+  .nav nav a { font-size: 0.75rem; }
+  .logo { display: none; }
+
+  .hero { padding: 6rem 1.2rem 3rem; }
+  .section { grid-template-columns: 1fr; gap: 1rem; padding: 3.5rem 1.2rem; }
+  .step { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+}

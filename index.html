@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florian G | Alternance Analyste SOC / Cybersécurité</title>
+  <meta name="description" content="Étudiant en L3 Informatique à Bordeaux, à la recherche d’une alternance Analyste SOC / Cybersécurité en septembre 2027 (Mastère Cybersécurité Ynov, rythme 2 semaines entreprise / 1 semaine école).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav">
+    <a href="#accueil" class="logo">G<span class="cursor">_</span></a>
+    <nav>
+      <a href="#apropos">// à propos</a>
+      <a href="#competences">// compétences</a>
+      <a href="#projets">// projets</a>
+      <a href="#parcours">// parcours</a>
+      <a href="#passions">// passions</a>
+      <a href="#contact">// contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <h1>Florian G</h1>
+      <p class="hero-sub">
+        Étudiant en L3 Informatique à l’Université de Bordeaux, candidat au Mastère Cybersécurité Ynov.
+        À la recherche d’une alternance Analyste SOC / Cybersécurité à partir de septembre 2027 (2 semaines en entreprise, 1 semaine à l’école).
+      </p>
+      <p class="hero-links">
+        <a class="button" href="cv.pdf">Télécharger mon CV</a>
+        <a class="button button-ghost" href="#contact">Me contacter</a>
+      </p>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section class="section" id="apropos">
+      <h2 class="label">À propos</h2>
+      <div class="content">
+        <p>
+          Solide socle Linux, réseaux et programmation système (C, Python), complété par la pratique de la détection d'incidents (Wazuh, MITRE ATT&amp;CK) et la sécurisation d'applications web. Je mène de front mes études en informatique et un emploi salarié depuis plus de deux ans : rigueur opérationnelle, autonomie et culture du développement.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section class="section" id="competences">
+      <h2 class="label">Compétences</h2>
+      <div class="content skills">
+        <div>
+          <h3>Détection et réponse</h3>
+          <ul class="tags">
+            <li>Wazuh (SIEM)</li><li>Qualification d'alertes</li><li>Analyse de logs Linux</li><li>MITRE ATT&amp;CK</li><li>Active Response</li><li>Rapports d'incident</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Systèmes et réseaux</h3>
+          <ul class="tags">
+            <li>Linux</li><li>Windows</li><li>Docker</li><li>Hyper-V</li><li>Pare-feu (UFW)</li><li>Diagnostic réseau</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sécurité applicative</h3>
+          <ul class="tags">
+            <li>PostgreSQL RLS</li><li>CSP</li><li>HSTS</li><li>En-têtes HTTP</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Développement</h3>
+          <ul class="tags">
+            <li>Python</li><li>C</li><li>Java</li><li>TypeScript</li><li>SQL (PostgreSQL)</li><li>Git / GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJETS ===== -->
+    <section class="section" id="projets">
+      <h2 class="label">Projets</h2>
+      <div class="content">
+
+        <article class="project">
+          <h3>Mini-SOC local — Détection d’intrusions avec Wazuh</h3>
+          <p>Déploiement d’une stack SIEM Wazuh conteneurisée sous Docker pour superviser une VM Ubuntu sous Hyper-V (logs système, pare-feu UFW et authentification). Simulation et investigation de trois scénarios d’attaque, chacun documenté avec sa configuration, sa commande d’attaque et son alerte :</p>
+          <ul>
+            <li>Brute-force SSH (Hydra, T1110) : détection et blocage automatique de l’IP source via Active Response.</li>
+            <li>Altération de fichiers critiques (T1565.001) : supervision FIM en temps réel avec suivi des modifications de contenu.</li>
+            <li>Scan de ports Nmap (T1046) : écriture d’une règle de corrélation personnalisée (<code>local_rules.xml</code>, seuil de 10 événements en 30 secondes).</li>
+          </ul>
+          <ul class="tags"><li>Wazuh</li><li>Docker</li><li>Linux</li><li>MITRE ATT&amp;CK</li><li>Active Response</li><li>FIM</li></ul>
+          <img src="SOC.png" alt="Schéma d’architecture du Mini-SOC : attaquant Kali, cible Ubuntu avec agent Wazuh, stack Wazuh sous Docker et trois scénarios de détection">
+          <a href="https://github.com/Drikzy/Wazuh_SOC" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+        </article>
+
+        <article class="project">
+          <h3>StakeLite — Plateforme web et architecture sécurisée</h3>
+          <p>Développement et déploiement d'une application web de jeux gratuits avec monnaie virtuelle, accessible en production. Isolation des données utilisateur côté base (PostgreSQL Row Level Security), logique métier critique exécutée côté serveur (Edge Functions) et durcissement des en-têtes de sécurité HTTP (CSP, HSTS preload, X-Frame-Options).</p>
+          <ul class="tags"><li>HTML/CSS</li><li>PostgreSQL</li><li>Supabase</li><li>RLS</li><li>AppSec</li></ul>
+          <img src="StakeLite.png" alt="Capture d’écran de la plateforme StakeLite">
+          <a href="https://stakelite.fr/" target="_blank" rel="noopener">Visiter le site</a>
+          <a href="https://github.com/Drikzy/StakeLite" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+        </article>
+
+        <article class="project">
+          <h3>Super Mario</h3>
+          <p>Développement en équipe d'un jeu de plateforme 2D en Java (Processing) articulé autour d'une architecture orientée objet modulaire. Implémentation du moteur physique (gravité, détection de collisions par tuiles), d'une machine à états pour les animations et power-ups, ainsi que d'un système de gestion de niveaux et d'entités autonomes.</p>
+          <ul class="tags"><li>Java</li><li>Processing</li><li>POO</li><li>Architecture logicielle</li><li>Travail en équipe</li><li>Git</li></ul>
+
+          <iframe src="jeux/mario/index.html" title="Super Mario"></iframe>
+          <p class="note">Cliquer dans le jeu pour jouer. Q/D ou flèches pour bouger, Z, ↑ ou espace pour sauter, Échap pour la pause.</p>
+
+          <a href="jeux/mario/index.html" target="_blank" rel="noopener">Jouer en plein écran</a>
+          <a href="https://github.com/Drikzy/MarioBros" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== PARCOURS ===== -->
+    <section class="section" id="parcours">
+      <h2 class="label">Parcours</h2>
+      <div class="content">
+
+        <div class="step">
+          <span class="date">Sept. 2027 (objectif)</span>
+          <div>
+            <h3>Mastère Cybersécurité — Ynov, en alternance</h3>
+            <p>Recherche d'une alternance Analyste SOC / Cybersécurité, rythme 2 semaines en entreprise / 1 semaine à l’école.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="date">12/2026</span>
+          <div>
+            <h3>Certification Cambridge — Anglais B2</h3>
+            <p>Niveau B2 certifié par le Cambridge English Skills Test</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="date">2024 - 2027</span>
+          <div>
+            <h3>Licence Informatique — Université de Bordeaux</h3>
+            <p>Programmation système en C (processus, mémoire, signaux), Java, bases de données SQL (PostgreSQL), algorithmique, environnements Unix/Linux et développement full-stack.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="date">2025</span>
+          <div>
+            <h3>Certification Google Cybersécurité (Coursera)</h3>
+            <p>Formation en autodidacte : cyberdéfense, sécurité des réseaux, Linux, SQL, automatisation en Python, détection et réponse aux incidents.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="date">2024 - Présent</span>
+          <div>
+            <h3>Employé polyvalent (CDI étudiant, 14 h/semaine) — Lidl France</h3>
+            <p>Application rigoureuse des procédures de sécurité, de contrôle et de traçabilité ; gestion des priorités sous pression, en parallèle des études.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="date">Mai 2021</span>
+          <div>
+            <h3>Stage technicien helpdesk — Micro Rézo</h3>
+            <p>Diagnostic et résolution d’incidents matériels et logiciels en téléassistance, maintenance informatique.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PASSIONS ===== -->
+    <section class="section" id="passions">
+      <h2 class="label">Passions</h2>
+      <div class="content passions">
+        <div>
+          <h3>Football</h3>
+          <p>Joueur, puis entraîneur des U9. Encadrer des enfants demande de la pédagogie, de la patience et le sens du collectif : des qualités que je retrouve dans le travail en équipe.</p>
+        </div>
+        <div>
+          <h3>Horlogerie</h3>
+          <p>Passionné d’horlogerie, j’ouvre les mouvements pour les réparer. Ce travail demande de la précision, de la patience et une méthode rigoureuse : démonter, diagnostiquer la panne, remonter sans rien oublier.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <h2 class="label">Contact</h2>
+      <div class="content">
+        <p class="lead">Une offre d’alternance ou une question ? Contactez-moi.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:florian.pro0234@gmail.com">florian.pro0234@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/flgrimaud/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/Drikzy" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Grimaud</p>
+  </footer>
+
+</body>
+</html>
