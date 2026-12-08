@@ -72,6 +72,7 @@ h1, h2, h3 { line-height: 1.15; }
   font-family: var(--police-mono);
   font-size: 0.85rem;
   color: var(--texte-doux);
+  white-space: nowrap;
 }
 .nav nav a:hover { color: var(--texte); text-decoration: none; }
 
@@ -224,12 +225,13 @@ footer {
   color: var(--texte-doux);
 }
 
-/* ===== MOBILE ===== */
+/* ===== TABLETTE / MOBILE ===== */
+@media (max-width: 860px) {
+  .nav nav { display: none; }
+}
+
 @media (max-width: 720px) {
   .nav { padding: 0.9rem 1.2rem; }
-  .nav nav { gap: 1rem; }
-  .nav nav a { font-size: 0.75rem; }
-  .logo { display: none; }
 
   .hero { padding: 6rem 1.2rem 3rem; }
   .section { grid-template-columns: 1fr; gap: 1rem; padding: 3.5rem 1.2rem; }
